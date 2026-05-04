@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Existential Pivot — PwC Executive Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E03B24;
+    --red-dark: #c0311b;
+    --black: #1a1a1a;
+    --dark: #2D2D2D;
+    --mid: #555;
+    --light: #888;
+    --bg: #FFFFFF;
+    --bg-section: #FAFAFA;
+    --bg-alt: #F5F5F5;
+    --border: #E8E8E8;
+    --heading-font: "Outfit", "DM Sans", sans-serif;
+    --body-font: "DM Sans", "Outfit", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body-font);
+    background: var(--bg);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 32px 60px;
+    background: linear-gradient(165deg, #ffffff 0%, #fff5f4 40%, #fce9e6 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(224,59,36,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(224,59,36,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-brand {
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  .hero-brand img {
+    height: 48px;
+    width: auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.25s;
+  }
+
+  .hero-title {
+    font-family: var(--heading-font);
+    font-size: clamp(48px, 7.5vw, 90px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .hero-sub {
+    font-size: clamp(17px, 2.2vw, 21px);
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 600px;
+    line-height: 1.65;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.55s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-family: var(--heading-font);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .scroll-hint-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .scroll-hint-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 100px 0;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section:nth-child(even) {
+    background: var(--bg-section);
+  }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section-header {
+    margin-bottom: 64px;
+  }
+
+  .section-number {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.65;
+    max-width: 560px;
+  }
+
+  /* ACCORDION */
+  .accordion-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    background: #fff;
+  }
+
+  .accordion-item:hover {
+    border-color: rgba(224,59,36,0.25);
+  }
+
+  .accordion-item.open {
+    border-color: rgba(224,59,36,0.4);
+    box-shadow: 0 4px 24px rgba(224,59,36,0.08);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    transition: background 0.2s ease;
+  }
+
+  .accordion-trigger:hover {
+    background: rgba(224,59,36,0.025);
+  }
+
+  .accordion-item.open .accordion-trigger {
+    background: rgba(224,59,36,0.025);
+  }
+
+  .accordion-headline {
+    font-family: var(--heading-font);
+    font-size: clamp(15.5px, 2vw, 18.5px);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.35;
+    flex: 1;
+  }
+
+  .accordion-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    color: var(--mid);
+  }
+
+  .accordion-icon svg {
+    transition: transform 0.3s ease;
+  }
+
+  .accordion-item.open .accordion-icon {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  .accordion-item.open .accordion-icon svg {
+    transform: rotate(45deg);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .accordion-body-inner {
+    padding: 0 28px 28px 28px;
+    border-left: 3px solid var(--red);
+    margin: 0 28px 0 25px;
+  }
+
+  .accordion-body p {
+    font-size: 15.5px;
+    font-weight: 400;
+    color: var(--mid);
+    line-height: 1.78;
+    margin-bottom: 14px;
+  }
+
+  .accordion-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .accordion-body strong {
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  .accordion-body ul {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .accordion-body li {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.72;
+    padding: 5px 0 5px 22px;
+    position: relative;
+  }
+
+  .accordion-body li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .stat {
+    display: inline-block;
+    background: rgba(224,59,36,0.08);
+    color: var(--red);
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+
+  .model-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .pros, .cons {
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+
+  .pros {
+    background: rgba(34,197,94,0.05);
+    border: 1px solid rgba(34,197,94,0.18);
+  }
+
+  .cons {
+    background: rgba(224,59,36,0.04);
+    border: 1px solid rgba(224,59,36,0.14);
+  }
+
+  .pros-cons-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .pros .pros-cons-title { color: #16a34a; }
+  .cons .pros-cons-title { color: var(--red); }
+
+  .pros li::before { background: #16a34a; }
+  .cons li::before { background: var(--red); }
+
+  .pros li, .cons li {
+    font-size: 13.5px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--red) 0%, rgba(224,59,36,0.1) 50%, transparent 100%);
+    opacity: 0.3;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 32px;
+    text-align: center;
+    background: var(--black);
+    border-top: 3px solid var(--red);
+  }
+
+  footer p {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  footer span { color: rgba(224,59,36,0.6); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 20px 50px; }
+    .hero-stats { gap: 24px; }
+    .section { padding: 70px 0; }
+    .section-inner { padding: 0 20px; }
+    .accordion-trigger { padding: 18px 20px; }
+    .accordion-body-inner { margin: 0 20px 0 17px; padding: 0 18px 22px 18px; }
+    .pros-cons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="pw-gate" style="
+  position:fixed; inset:0; z-index:9999;
+  background: linear-gradient(165deg, #ffffff 0%, #fff5f4 40%, #fce9e6 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:32px; text-align:center;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" height="44" style="margin-bottom:40px;" aria-label="PwC">
+    <text x="0" y="46" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" fill="#2D2D2D" letter-spacing="-2">pwc</text>
+    <path d="M168 8 L184 8 L196 30 L184 52 L168 52 L180 30 Z" fill="#E03B24" opacity="0.92"/>
+    <path d="M155 8 L171 8 L183 30 L171 52 L155 52 L167 30 Z" fill="#E8824A" opacity="0.7"/>
+  </svg>
+  <p style="font-family:'Outfit',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:#E03B24; margin-bottom:14px;">Global Executive Committee &nbsp;&middot;&nbsp; Confidential</p>
+  <h2 style="font-family:'Outfit',sans-serif; font-size:clamp(28px,4vw,42px); font-weight:800; color:#1a1a1a; letter-spacing:-0.02em; margin-bottom:10px;">The Existential Pivot</h2>
+  <p style="font-family:'DM Sans',sans-serif; font-size:15px; color:#888; margin-bottom:40px;">Enter your access code to continue.</p>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-width:320px;">
+    <input id="pw-input" type="password" placeholder="Access code"
+      style="width:100%; padding:14px 18px; border:1.5px solid #E8E8E8; border-radius:6px;
+             font-family:'DM Sans',sans-serif; font-size:15px; color:#2D2D2D;
+             outline:none; transition:border-color 0.2s;
+             background:#fff; letter-spacing:0.1em;"
+      onkeydown="if(event.key==='Enter') checkPw()"
+      onfocus="this.style.borderColor='#E03B24'"
+      onblur="this.style.borderColor='#E8E8E8'"/>
+    <div id="pw-error" style="color:#E03B24; font-size:13px; font-weight:600; display:none; font-family:'DM Sans',sans-serif;">
+      Incorrect access code. Please try again.
+    </div>
+    <button onclick="checkPw()" style="
+      width:100%; padding:14px 18px; background:#E03B24; color:#fff;
+      border:none; border-radius:6px; cursor:pointer;
+      font-family:'Outfit',sans-serif; font-size:14px; font-weight:700;
+      letter-spacing:0.08em; text-transform:uppercase;
+      transition:background 0.2s;">
+      Access Document
+    </button>
+  </div>
+</div>
+<script>
+  // Load Google Fonts early for gate UI
+  function checkPw() {
+    const val = document.getElementById('pw-input').value;
+    if (val === 'pwcGEC') {
+      document.getElementById('pw-gate').style.display = 'none';
+      document.body.style.overflow = '';
+    } else {
+      const err = document.getElementById('pw-error');
+      err.style.display = 'block';
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+    }
+  }
+  document.body.style.overflow = 'hidden';
+  // Focus input on load
+  window.addEventListener('load', () => {
+    document.getElementById('pw-input').focus();
+  });
+</script>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" height="52" aria-label="PwC">
+      <!-- pwc wordmark -->
+      <text x="0" y="46" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" fill="#2D2D2D" letter-spacing="-2">pwc</text>
+      <!-- orange boomerang/chevron mark -->
+      <path d="M168 8 L184 8 L196 30 L184 52 L168 52 L180 30 Z" fill="#E03B24" opacity="0.92"/>
+      <path d="M155 8 L171 8 L183 30 L171 52 L155 52 L167 30 Z" fill="#E8824A" opacity="0.7"/>
+    </svg>
+  </div>
+  <p class="hero-eyebrow">Global Executive Committee &nbsp;&middot;&nbsp; May 2026 &nbsp;&middot;&nbsp; Confidential</p>
+  <h1 class="hero-title">The <em>Existential</em><br>Pivot</h1>
+  <p class="hero-sub">A strategic memorandum making the case for PwC to launch a separately capitalized, AI-native product entity &mdash; a bold hedge against the structural erosion of consulting services revenue.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">$219B</div>
+      <div class="hero-stat-label">Industry at risk</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">50&ndash;70%</div>
+      <div class="hero-stat-label">Revenue erosion in 5&ndash;6 yrs</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">$40&ndash;65B</div>
+      <div class="hero-stat-label">Product TAM</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">90 days</div>
+      <div class="hero-stat-label">To a go / no-go</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-hint-text">Read on</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- SECTION 1: THE CASE FOR CHANGE -->
+<section class="section" id="case">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-number">Section 01</p>
+      <h2 class="section-title">The Case<br>for Change</h2>
+      <p class="section-desc">Four forces are converging simultaneously. Each alone is a serious threat. Together, they are existential.</p>
+    </div>
+
+    <div class="accordion-group">
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">We are a $219B industry optimizing for a world that is disappearing</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>We are a <span class="stat">$219 billion industry</span> optimizing for a world that is disappearing. If we do not act now, 50&ndash;70% of our current service revenue base will erode within five to six years.</p>
+            <p>The Big Four generated $219B in FY2025: Deloitte $70.5B, PwC $56.9B, EY $53.2B, KPMG $39.8B. Growth has decelerated from double-digit pandemic rates to low single digits. Deloitte&rsquo;s growth collapsed from 14.9% to 3.1%. PwC cut 5,600 employees. These are structural, not cyclical, indicators.</p>
+            <p>Every major revenue line &mdash; strategy, implementation, tax, and audit &mdash; faces structural disruption from AI that is already measurable in market data. Our current responses, while tactically necessary, are accelerating the forces that threaten us.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Strategy is already commoditized &mdash; the pyramid model is collapsing</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>McKinsey&rsquo;s Lilli is used by <span class="stat">72% of 45,000 employees</span>, handling ~500K queries/month, cutting research time 30%. Tools like Lilli and BCG&rsquo;s Deckster perform 80% of junior analyst research and slide work in seconds. Only 25% of McKinsey fees are now outcome-based &mdash; the rest still depend on selling human hours that AI is replacing.</p>
+            <p>The pyramid model&rsquo;s economics depend on junior analysts as both profit engine and apprenticeship pipeline. When AI replaces 80% of their output, the foundation collapses. A <span class="stat">$2B strategy practice could see $1.4B at risk</span> within five years.</p>
+            <p>If your client&rsquo;s CFO can generate a competitive landscape analysis in twenty minutes using Claude, the question is not whether they stop paying $500/hour &mdash; it is when.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Systems integration is being &ldquo;vibe coded&rdquo; out of existence</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Collins Dictionary Word of the Year 2025: <span class="stat">&ldquo;vibe coding.&rdquo;</span> MIT Technology Review: generative coding is a 2026 Breakthrough Technology. Y Combinator: 25% of Winter 2025 startups had 95% AI-generated codebases. Google CEO Sundar Pichai: 30%+ of new Google code from AI.</p>
+            <p>Gartner: <span class="stat">75% of new enterprise apps</span> built with low-code/no-code by 2026 (vs &lt;25% in 2020). 92% of US developers now use AI coding tools.</p>
+            <p>Every major platform &mdash; Salesforce, ServiceNow, SAP, Oracle &mdash; is making configuration self-service and voice-enabled. Data and API integrations are collapsing from months to days. The $100B+ SI business model depends on complexity; every simplification is a direct revenue attack.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Tax is rules-based &mdash; and rules-based work is ripe for total disruption</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Basis raised at a <span class="stat">$1.15B valuation</span> (Feb 2026), backed by Accel, GV, Lloyd Blankfein. Used by 30% of Top 25 US accounting firms. AI adoption in accounting: 9% (2024) &rarr; 41% (2025). Stanford: entry-level accounting hiring down <span class="stat">16% in ~2 years</span>.</p>
+            <p>Thomson Reuters: 71% of tax professionals believe AI should be applied to their work. The AI agent reconciles, categorizes, and drafts the return. A human simply signs off.</p>
+            <p>Vinod Khosla expects accounting to see the same productivity leap in 2026 that software engineering saw in 2025.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Audit faces 80&ndash;90% structural disintermediation</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>AI achieves <span class="stat">20&ndash;30% audit fieldwork reductions</span> now. 69% faster document review. Deloitte&rsquo;s AI reads all lease agreements for anomalies. AI can analyze <span class="stat">100% of transactions</span> vs the 5&ndash;10% sample in traditional audits.</p>
+            <p>The endgame: verified AI agents from regulatory bodies conducting continuous, comprehensive audits directly with clients. Perfect documentation, no conflicts, fraction of the cost. In that scenario, the Big Four audit franchise as currently constructed has little structural role.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Our current responses are self-defeating &mdash; we are teaching clients to replace us</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>The Big Four have collectively pledged billions to AI. Each response is rational short-term but accelerates our disruption long-term:</p>
+            <ul>
+              <li><strong>Internal AI (PwC: 315K trained, Deloitte: $3B committed, KPMG: $2B):</strong> Creates a cost spiral &mdash; AI reduces labor per engagement &rarr; pressures revenue &rarr; demands more cuts &rarr; commoditizes offerings further. Hollows out the front office.</li>
+              <li><strong>Selling AI transformation (EY AI revenues up 30%):</strong> Self-liquidating. As clients build AI capability with our help, they need us less. We are teaching our clients to replace us.</li>
+              <li><strong>Technology alliances (OpenAI &ldquo;Frontier Alliances&rdquo;):</strong> We are being paid to build the tools that will replace us &mdash; collaborating with AI companies to train their models on our proprietary knowledge.</li>
+              <li><strong>Managed services / BPO:</strong> Stickier, yes &mdash; but thin margins. Agentic AI will compress even this model. Transitional, not durable.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">The durable hedge: a separate product entity generating annuity revenue</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>The firms that survive will own proprietary AI products generating annuity revenue &mdash; not bill by the hour for work AI performs in seconds. We have a two-to-three year window before AI capabilities mature to the point where clients routinely bypass professional services firms entirely.</p>
+            <p>We sit on the world&rsquo;s largest repository of business process knowledge across every industry vertical. No technology company possesses this. This knowledge, encoded into specialized AI agents, becomes a product &mdash; not a report, not an engagement, but a product that works continuously and generates recurring revenue.</p>
+            <p>Target domains: AI-native audit agents, intelligent tax compliance engines, industry-specific strategy copilots, agentic procurement and finance automation platforms, regulatory compliance monitors for financial services, healthcare, and energy.</p>
+            <p>Total addressable market: conservatively <span class="stat">$40&ndash;65 billion</span>. A well-executed entity capturing 5&ndash;10% generates $2&ndash;6.5B in product revenue.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: THE VENTURE MODEL -->
+<section class="section" id="model">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-number">Section 02</p>
+      <h2 class="section-title">The Venture<br>Model</h2>
+      <p class="section-desc">How PwC builds, buys, and sells products differently &mdash; structured to operate within independence constraints while maximizing commercial upside for RemainCo.</p>
+    </div>
+
+    <div class="accordion-group">
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Why a separate entity, not an internal initiative &mdash; we have failed at products before</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Professional services firms have a well-documented record of failing at products. Every historical attempt suffered from identical pathologies:</p>
+            <ul>
+              <li><strong>Centrally run:</strong> Product decisions ran through centralized governance, distant from clients and markets.</li>
+              <li><strong>Tour-of-duty talent:</strong> Partners assigned on rotation, not committed entrepreneurs. No personal financial risk.</li>
+              <li><strong>Extreme risk aversion:</strong> Every decision filtered through audit independence rules, conflict screens, and brand risk committees.</li>
+              <li><strong>No entrepreneurship:</strong> No equity upside, no consequences for failure, no ability to recruit against tech compensation.</li>
+              <li><strong>Politics over product:</strong> Internal politics, not commercial viability, determined resource allocation.</li>
+            </ul>
+            <p>A separate entity &mdash; with its own brand, compensation structure, risk appetite, and governance &mdash; neutralizes every one of these failure modes. Partners who move resign their partnership. They get founder equity, startup compensation, and a clear mandate: build products or go home.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Why not a 49% joint venture &mdash; the independence constraint is absolute</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>SEC Rule 2-01(c)(3) prohibits any direct or material indirect business relationship between an auditing firm and audit clients that creates a &ldquo;unity of interest.&rdquo; The SEC has explicitly stated that joint ventures and profit-sharing arrangements impair independence regardless of ownership percentage.</p>
+            <p>This regulation has shaped every major structural decision in our industry:</p>
+            <ul>
+              <li><strong>2000:</strong> Andersen Consulting split from Arthur Andersen &rarr; became Accenture, now worth $200B+.</li>
+              <li><strong>2001&ndash;2002:</strong> EY sold consulting to Capgemini. PwC sold consulting to IBM. KPMG spun off BearingPoint.</li>
+              <li><strong>2022&ndash;2023:</strong> EY&rsquo;s $600M+ Project Everest attempted full separation. Collapsed &mdash; partners couldn&rsquo;t agree on dividing tax.</li>
+              <li><strong>2024:</strong> UK FRC mandated operational separation of Big Four audit practices.</li>
+            </ul>
+            <p>Any equity stake &mdash; <strong>49%, 10%, or 1%</strong> &mdash; creates potential independence impairment across the entire audit portfolio. The solution requires zero equity ownership by the Firm, with economic upside captured through arm&rsquo;s-length commercial arrangements.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Model A: Full Spin + Perpetual License-Back &mdash; the recommended path</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="model-tag">Recommended</div>
+            <p>A fully independent C-Corp (&ldquo;NewCo&rdquo;) with zero equity ownership by the Firm. Departing partners resign their partnership and receive founder equity in NewCo. The Firm and NewCo connect exclusively through two arm&rsquo;s-length commercial agreements: an IP License (NewCo pays royalties on gross product revenue) and a Channel Agreement (Firm partners resell NewCo products and earn referral fees).</p>
+            <p>Precedent: Andersen Consulting separated in 2000, rebranded as Accenture, and went public. Today Accenture is worth over $200 billion. The difference: we execute proactively, on our terms, with a commercial architecture that preserves ongoing economics.</p>
+            <div class="pros-cons">
+              <div class="pros">
+                <p class="pros-cons-title">Strengths</p>
+                <ul>
+                  <li>Cleanest independence path &mdash; zero regulatory risk to audit portfolio</li>
+                  <li>Maximum freedom: own brand, comp, culture, IPO path</li>
+                  <li>Proven model with $200B+ precedent</li>
+                </ul>
+              </div>
+              <div class="cons">
+                <p class="pros-cons-title">Constraints</p>
+                <ul>
+                  <li>Requires partners to resign &mdash; significant personal commitment</li>
+                  <li>RemainCo captures economics through license and channel only (no equity)</li>
+                  <li>Requires Firm to fund departure capital</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Model B &amp; C: Alternative structures and their trade-offs</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p><strong>Model B &mdash; Non-Audit Partner Carried Interest Vehicle:</strong> A ring-fenced investment vehicle funded exclusively by non-audit partners via a GP/LP structure. Audit partners hold zero economic interest. Viable but fragile &mdash; one compliance misstep could impair the entire audit portfolio. Requires continuous PCAOB monitoring. Less entrepreneurial freedom.</p>
+            <p><strong>Model C &mdash; External PE Co-Investment:</strong> A PE fund (Vista Equity, Thoma Bravo, Silver Lake) capitalizes NewCo entirely. Hand-picked partners leave with PE-backed equity packages. The Firm has zero ownership but becomes NewCo&rsquo;s anchor customer. Clean independence path &mdash; but RemainCo captures minimal financial upside. PE&rsquo;s 5&ndash;7 year exit horizon may not align with the Firm&rsquo;s long-term strategic needs.</p>
+            <p><strong>Recommendation: Model A.</strong> Cleanest regulatory path, maximum freedom, proven precedent, and the highest total economic upside for RemainCo when the enhanced economics architecture is applied.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Funding $400M without equity &mdash; RemainCo&rsquo;s net balance sheet exposure is $100M</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>RemainCo&rsquo;s net balance sheet exposure: <span class="stat">$100M</span> &mdash; booked as a licensing receivable, not an investment. Less than 0.2% of a $55B revenue base. Four mechanisms, used in combination:</p>
+            <ul>
+              <li><strong>Partner Capital Redirection (~$300M):</strong> 80 departing partners redirect an average of $3.75M each from their capital accounts into NewCo as founding investment. RemainCo simply accelerates the scheduled capital return for departing partners &mdash; money it was already obligated to return.</li>
+              <li><strong>Prepaid IP License (~$100M):</strong> NewCo executes a 20-year prepaid license for the Firm&rsquo;s domain IP. The Firm recognizes this as a long-term licensing receivable on its balance sheet, not an equity investment. Amortizes over 20 years.</li>
+              <li><strong>Forgivable Loan with Royalty Kicker (optional top-up):</strong> Subordinated loan with repayment tied to revenue milestones. If NewCo hits $500M revenue within 5 years, the loan converts to a permanent enhanced royalty rate &mdash; not equity. Structured as arm&rsquo;s-length debt.</li>
+              <li><strong>External PE Co-Investment (hybrid):</strong> PE co-invests alongside departing partners, adding institutional capital and discipline while preserving Model A&rsquo;s regulatory cleanliness.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">RemainCo captures $2.4&ndash;2.6B annually &mdash; without holding a single share</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Five layers of synthetic equity-like economics through arm&rsquo;s-length commercial arrangements:</p>
+            <ul>
+              <li><strong>Graduated Royalty with Accelerators:</strong> 8% on first $1B &rarr; 12% on $1&ndash;5B &rarr; 15% on $5B+. At $10B NewCo revenue: <span class="stat">$1.36B annually</span> to RemainCo vs $1.0B under a flat 10% royalty.</li>
+              <li><strong>Co-Sold Revenue Share (20&ndash;30%):</strong> When a Firm partner co-sells a NewCo product, RemainCo takes 20&ndash;30% of that deal&rsquo;s product revenue for the first 3 years. If 30% of NewCo revenue is co-sold at 25% margin: <span class="stat">additional $750M</span> at $10B scale.</li>
+              <li><strong>IP Exit Acceleration Payment:</strong> 3&ndash;5% of enterprise value at IPO or acquisition. If NewCo IPOs at $50B: <span class="stat">$1.5&ndash;2.5B</span> one-time payment. At Accenture-scale ($100B): $3&ndash;5B. Legally structured as an IP license termination fee &mdash; standard commercial practice in technology licensing.</li>
+              <li><strong>Exclusive First-Window Access:</strong> RemainCo gets exclusive rights to deploy every NewCo product 6&ndash;12 months before any other professional services firm. A full-year head start against Deloitte, EY, and KPMG may be worth more than the royalties.</li>
+              <li><strong>Convertible Royalty Note:</strong> Portion of prepaid IP license converts into enhanced royalty rates (not equity) upon NewCo hitting revenue milestones. Economically equivalent to dilution protection without any ownership.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Governance: zero RemainCo board seats &mdash; arm&rsquo;s-length is the entire point</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>NewCo Board: 2 founding partner representatives (CEO + CTO/CPO), 2 external independent directors, 1 PE/VC advisor, and <strong>0 RemainCo representatives.</strong> RemainCo&rsquo;s interests are protected through the commercial agreements, not board governance.</p>
+            <p>Founding Partner Selection (50&ndash;100 partners): builder mentality (demonstrated entrepreneurial track record), technical fluency (AI-fluent, not AI-curious), commercial aggression, domain depth in at least one target area, and skin in the game. No tour-of-duty participants.</p>
+            <p>Timeline: Authorization &rarr; entity formation &rarr; partner outreach &rarr; commercial agreements drafted &rarr; <span class="stat">NewCo incorporated by Q1 2027</span>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: THE ASK -->
+<section class="section" id="ask">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-number">Section 03</p>
+      <h2 class="section-title">The Ask</h2>
+      <p class="section-desc">Not a capital commitment. Not a restructuring announcement. A 90-day mandate to find out if this is real &mdash; before the window closes.</p>
+    </div>
+
+    <div class="accordion-group">
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">We are not asking the GEC to approve NewCo today</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>We are asking for authorization to form a small, confidential exploration team to validate the thesis and return with a go/no-go recommendation within <span class="stat">90 days</span>.</p>
+            <p>This is a <strong>$0 commitment</strong> at this stage. No capital deployed. No partners approached. No external advisors engaged beyond independence counsel. The only resource required is 6&ndash;8 senior leaders dedicating 20&ndash;30% of their time for 90 days.</p>
+            <p>The exploration phase answers four questions: Is the revenue decline thesis correct in our own pipeline data? Can the recommended entity structure survive independence counsel scrutiny? Is there a credible founding team willing to resign and commit? What are the first two product domains where we have the strongest IP advantage and the largest market gap?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">A lean team of 6&ndash;8 principals &mdash; no committees, no PowerPoint factories</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>The team has one job: pressure-test the thesis and return with a recommendation. No support staff. No analysts. No external consultants at this stage. Every member must be a principal who can make judgments, not a researcher who produces decks.</p>
+            <p>Team composition: Team Lead (GEC-level, 40&ndash;50% time commitment), Independence Counsel Lead, Market/Commercial Lead, Financial Structuring Lead, AI/Technology Lead, and Talent/HR Lead.</p>
+            <ul>
+              <li><strong>Absolute confidentiality:</strong> All materials classified GEC Confidential. No shared drives &mdash; encrypted channels only.</li>
+              <li><strong>Codename discipline:</strong> Use a neutral project name (e.g., &ldquo;Project Meridian&rdquo;). Premature leaks trigger partner anxiety, client questions, and competitor response.</li>
+              <li><strong>Honest assessment over advocacy:</strong> The team&rsquo;s job is to find reasons this will not work just as vigorously as reasons it will. A go recommendation is only credible if the team has genuinely stress-tested the thesis.</li>
+              <li><strong>No sunk-cost bias:</strong> If the exploration concludes the thesis is wrong or the talent is not there, that is a valid and valuable outcome.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">Five parallel workstreams, 90-day clock, one recommendation</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li><strong>Workstream 1 &mdash; Revenue Threat Validation:</strong> Pull internal pipeline data for 24 months across Strategy, SI, Tax Advisory, and Audit. Conduct 8&ndash;12 confidential CxO conversations. Benchmark competitor movements in agentic product development. Deliverable: 5-page revenue threat assessment with quantified impact scenarios (base, moderate, severe).</li>
+              <li><strong>Workstream 2 &mdash; Independence and Legal Feasibility:</strong> Engage PCAOB-experienced independence counsel to evaluate Model A against SEC Rule 2-01(c)(3) and PCAOB ET Section 101. Review the exit acceleration payment mechanism. Deliverable: preliminary independence opinion letter with conditions and recommended structure.</li>
+              <li><strong>Workstream 3 &mdash; Product and Technology Assessment:</strong> Identify top 5 product domains where the Firm&rsquo;s IP is deepest and market gap is largest. Develop 2 detailed product concepts with target user, value proposition, competitive landscape, and build estimate. Assess build-vs-buy. Deliverable: product opportunity matrix with 2 concept papers.</li>
+              <li><strong>Workstream 4 &mdash; Financial Architecture:</strong> Model RemainCo economics under $1B, $5B, $10B NewCo revenue scenarios. Model the funding stack and partner capital redirection math. Benchmark against Accenture/Andersen separation economics. Deliverable: financial model with sensitivity analysis, draft term sheets for IP license and channel agreement.</li>
+              <li><strong>Workstream 5 &mdash; Talent and Transition Planning:</strong> Confidentially assess the partnership for founding partner candidates (assessment only &mdash; do not approach anyone). Model the transition economics for 80 departing partners. Design the founding partner value proposition including equity structure and vesting schedules. Deliverable: anonymized talent assessment, transition cost model, draft founding partner term sheet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">A &ldquo;GO&rdquo; requires all five criteria &mdash; no sunk-cost bias, no institutional pressure</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>At Week 12, the exploration team delivers a recommendation. A GO requires all five criteria to be met:</p>
+            <ul>
+              <li>Revenue decline thesis confirmed in internal pipeline data and at least 8 client conversations</li>
+              <li>Independence counsel issues a favorable preliminary opinion on Model A structure</li>
+              <li>At least 2 product domains identified with credible $500M+ revenue potential within 5 years</li>
+              <li>Financial model demonstrates RemainCo recaptures its $100M prepaid license within 7 years</li>
+              <li>Talent assessment confirms at least 50 qualifying partners would credibly commit</li>
+            </ul>
+            <p>If 4 of 5 criteria are met: a &ldquo;CONDITIONAL GO&rdquo; with a 30&ndash;60 day plan to resolve the unmet criterion. If fewer than 4 are met: a &ldquo;NO-GO&rdquo; with documented rationale and alternative strategic recommendations. <strong>There is no institutional pressure to recommend GO.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">The cost: $300K and senior leader time &mdash; less than one mid-market engagement</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>The exploration phase is designed to be virtually zero-cost beyond the time commitment of team members.</p>
+            <ul>
+              <li>External independence counsel: ~$150K</li>
+              <li>External market validation (8&ndash;12 client interviews, independent facilitation): ~$100K</li>
+              <li>Secure workspace and communications infrastructure: ~$50K</li>
+            </ul>
+            <p>Total: <span class="stat">~$300K</span>. The exploration phase is reversible, confidential, and low-cost. High-cost commitments &mdash; capital deployment, partner transitions, entity formation &mdash; are only triggered by a GEC-approved GO decision. The Oversight Committee reports to 5 members, not the full GEC. Large committees leak and delay.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">What we deliver in 90 days &mdash; and what the GEC decides next</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>At the end of the exploration phase, the Oversight Committee receives:</p>
+            <ul>
+              <li>A revenue threat assessment grounded in our own pipeline data and client conversations &mdash; not industry reports</li>
+              <li>A preliminary independence opinion on the recommended entity structure</li>
+              <li>Two detailed product concepts with build estimates and competitive analysis</li>
+              <li>A full financial model showing RemainCo economics under three NewCo revenue scenarios</li>
+              <li>An anonymized talent assessment confirming the founding team is available</li>
+              <li>A clear GO / NO-GO / CONDITIONAL GO recommendation with documented rationale</li>
+            </ul>
+            <p>If the recommendation is GO, the Oversight Committee presents to the full GEC with a request to authorize entity formation, partner outreach, and commercial agreement drafting &mdash; targeting <span class="stat">NewCo incorporation by Q1 2027</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-headline">The window is two to three years. The time to start is now.</span>
+          <span class="accordion-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>The Accenture separation created $200 billion in enterprise value from a clean break. We have the chance to replicate that outcome proactively &mdash; on our terms, with a commercial architecture that ensures RemainCo participates fully in the value creation.</p>
+            <p>The question is not whether our industry will be transformed. It already is. The question is not whether AI will erode consulting revenue. It is already measurable in our pipeline.</p>
+            <p><strong>The only question is whether we will be the ones transforming it &mdash; or the ones transformed by it.</strong></p>
+            <p>The ask today is simple: authorize a team of 6&ndash;8 people to spend 90 days answering the question. The cost is $300K and senior leader time. <strong>The cost of not asking the question is existential.</strong></p>
+            <p>The window is two to three years. The exploration takes 90 days. There is no lower-risk, higher-optionality action available to the GEC at this moment. The time to start is now.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>PwC Internal &nbsp;&middot;&nbsp; <span>Confidential</span> &nbsp;&middot;&nbsp; Global Executive Committee &nbsp;&middot;&nbsp; May 2026 &nbsp;&middot;&nbsp; Not for distribution without Senior Partner authorization</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => toggleAccordion(trigger));
+    trigger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleAccordion(trigger);
+      }
+    });
+  });
+
+  function toggleAccordion(trigger) {
+    const item = trigger.closest('.accordion-item');
+    const body = item.querySelector('.accordion-body');
+    const isOpen = item.classList.contains('open');
+
+    const group = item.closest('.accordion-group');
+    group.querySelectorAll('.accordion-item.open').forEach(openItem => {
+      if (openItem !== item) {
+        openItem.classList.remove('open');
+        openItem.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+        openItem.querySelector('.accordion-body').style.maxHeight = null;
+      }
+    });
+
+    if (isOpen) {
+      item.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+      body.style.maxHeight = null;
+    } else {
+      item.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
